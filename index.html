@@ -52,17 +52,19 @@ header a{background:var(--sun);color:var(--jungle);text-decoration:none;font-wei
 .plan .leaves{z-index:0;opacity:.9}
 .plan .kick{margin-bottom:2px}
 .plan h2{color:var(--sun)!important;margin:0 0 22px}
-.fases{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:none}
+.fases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:none}
 .fases li{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.08);border:2px solid rgba(255,210,26,.35);position:relative}
 .fases li:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:12px;height:3px;background:var(--sun);opacity:.6}
 .fases b{display:block;font-size:17px;line-height:1.2}
 .fases small,.fase header small{display:block;color:#cfe3c9;font-size:14px;font-weight:700}
 .fn{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--sun);color:var(--jungle);font:400 22px "Lilita One",sans-serif;box-shadow:0 3px 0 var(--orange)}
 .itin{margin-top:4px;border-radius:22px;background:rgba(0,0,0,.18);border:2px solid rgba(255,210,26,.35)}
-.itin summary{cursor:pointer;list-style:none;display:flex;justify-content:center;align-items:center;gap:12px;min-height:58px;padding:8px 18px;font-weight:800;font-size:18px;color:var(--sun)}
+.itin summary{cursor:pointer;list-style:none;display:block;padding:14px}
 .itin summary::-webkit-details-marker{display:none}
-.itin summary::after{content:"+";display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--sun);color:var(--jungle);font-size:24px;line-height:1;flex:none;box-shadow:0 3px 0 var(--orange);transition:transform .2s}
-.itin[open] summary::after{content:"–"}
+.itin .tg{display:flex;justify-content:center;align-items:center;gap:12px;min-height:48px;margin-top:6px;font-weight:800;font-size:18px;color:var(--sun)}
+.itin .tg::after{content:"+";display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--sun);color:var(--jungle);font-size:24px;line-height:1;flex:none;box-shadow:0 3px 0 var(--orange)}
+.itin summary:hover .tg{text-decoration:underline}
+.itin[open] .tg::after{content:"–"}
 .itin .ce,.itin[open] .ab{display:none}.itin[open] .ce{display:inline}
 .itin summary:focus-visible{outline:3px solid #fff;outline-offset:-4px;border-radius:20px}
 .fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:6px 16px 18px;align-items:start}
@@ -327,13 +329,16 @@ footer b{color:var(--sun)}
   <div class="wrap">
     <p class="kick">Itinerario</p>
     <h2 id="plan-t">Así será esta jornada</h2>
-    <ol class="fases" aria-label="Resumen de la jornada">
+
+    <details class="itin">
+      <summary>
+        <ol class="fases" aria-label="Resumen de la jornada">
       <li><span class="fn">1</span><span><b>Madrugada y salida</b><small>5:00 – 5:30 a. m.</small></span></li>
       <li><span class="fn">2</span><span><b>Fotoaventura en el sendero</b><small>6:00 – 9:00 a. m.</small></span></li>
       <li><span class="fn">3</span><span><b>Festival de Guailato</b><small>9:00 a. m. – 2:30 p. m.</small></span></li>
     </ol>
-    <details class="itin">
-      <summary><span class="ab">Ver el itinerario completo</span><span class="ce">Ocultar el itinerario</span></summary>
+        <span class="tg"><span class="ab">Ver el itinerario completo</span><span class="ce">Ocultar el itinerario</span></span>
+      </summary>
       <div class="fgrid">
         <section class="fase" aria-labelledby="fase1"><header><span class="fn">1</span><div><h3 id="fase1">Madrugada y salida</h3><small>5:00 – 5:30 a. m.</small></div></header>
           <ol class="tl">
