@@ -38,12 +38,14 @@ header a{background:var(--sun);color:var(--jungle);text-decoration:none;font-wei
 .keys .mapa:hover .go{transform:translateX(3px)}
 @media (prefers-reduced-motion:reduce){.keys .mapa,.keys .mapa .go{transition:none}}
 .keys b{display:block;font-size:19px;line-height:1.2}
+.keys .col{flex-direction:column;justify-content:center;text-align:center;gap:10px;padding:18px 16px}
+.keys .col b{font-size:21px}
 .keys .dest{flex-direction:column;justify-content:center;text-align:center;gap:8px;padding:18px 16px}
 .keys .dest>span{display:flex;flex-direction:column;align-items:stretch;width:max-content;max-width:100%}
 .keys .dest .mapa{display:flex;width:100%;justify-content:center;box-sizing:border-box;padding:8px 14px}
 .keys .dest .mapa .go{margin-left:auto}
 .keys .dest .mapa .pin{margin-right:auto}
-@media (min-width:640px){.keys{grid-template-columns:repeat(3,1fr)}.keys .dest{grid-column:2}}
+@media (min-width:640px){.keys{grid-template-columns:repeat(3,1fr)}}
 .keys small.det{font-size:13px;line-height:1.35;color:#e3efdf}
 .keys b+small.det{margin-top:3px}
 .itin{max-width:760px;margin-top:16px;border:2px solid var(--line);border-radius:18px;padding:4px 16px;background:light-dark(#fff,#123024)}
@@ -292,7 +294,9 @@ footer b{color:var(--sun)}
       <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 19v-1.5A4.5 4.5 0 0 1 8 13h2a4.5 4.5 0 0 1 4.5 4.5V19M15 13.6a3.8 3.8 0 0 1 5.5 3.4V19"/></svg><span><small>Punto de encuentro</small><b>Puerta principal del C. C. Mall Plaza, Barranquilla</b></span></div>
       <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span><small>Hora de encuentro</small><b>5:00 a. m. · salida 5:30 a. m.</b></span></div>
       <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg><span><small>Día</small><b>Domingo 20 de diciembre</b></span></div>
+      <div class="col"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4v3h-4z"/></svg><span><small>Actividad</small><b>Concurso de fotografía</b></span></div>
       <div class="dest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><small>Lugar de destino</small><b>Festival de Guailato</b><small class="det">(Finca Altos de las Palmas)</small><small class="det">(Frontera de Paluato y Guaimaral)</small><small class="det">25 minutos desde Barranquilla</small><a class="mapa" href="https://maps.app.goo.gl/VnhynECJnyyJHWMW6" target="_blank" rel="noopener" aria-label="Ir a mapa: ubicación del destino en Google Maps (abre en una pestaña nueva)"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Ir a mapa<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span></div>
+      <div class="col"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16l-1.5 9a1 1 0 0 1-1 .9h-11a1 1 0 0 1-1-.9z"/><path d="M8 10l4-6 4 6M4 14h16"/></svg><span><small>Experiencia</small><b>Conocer la cultura y artesanías de la zona</b></span></div>
     </div>
   </div>
 </section>
