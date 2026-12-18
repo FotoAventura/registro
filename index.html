@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscripción FotoAventura Caribe</title>
+<meta name="claude:search" content="Página de inscripción para paseos de fotografía y senderismo en el Atlántico y la región Caribe. El visitante ve las próximas fotoaventuras, elige una, ve el precio y llena un formulario con sus datos para reservar su cupo. Estilo selva tropical ilustrada, con verde profundo, amarillo y naranja. También sirve como formulario de registro, landing de tour o reserva de excursión.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8e6,#0b1f16);--card:light-dark(#ffffff,#123024);--ink:light-dark(#14281d,#f3f0e2);--soft:light-dark(#4b5e52,#b9c7b8);
+--jungle:#0f3b27;--leaf:#2f7a3a;--sun:#ffd21a;--orange:#f28a1c;--wood:#b2442f;--line:light-dark(#e6dcc0,#23503a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}
+
+header{background:var(--jungle);padding:10px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+header .logo{height:64px;width:auto}
+header a{background:var(--sun);color:var(--jungle);text-decoration:none;font-weight:800;padding:10px 18px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.welcome{font-size:17px;font-weight:700;color:#e7f1e4;margin:0 0 14px;max-width:36em}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:22px 0 26px}
+.keys div{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.1);border:2px solid rgba(255,210,26,.45);border-radius:18px;padding:14px 16px}
+.keys svg{flex:none;width:44px;height:44px;padding:9px;border-radius:12px;background:var(--sun);fill:none;stroke:var(--jungle);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.keys small{display:block;color:#cfe3c9;font-size:14px}
+.keys .mapa{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin-top:10px;padding:6px 8px 6px 6px;border-radius:999px;background:linear-gradient(180deg,#ffe055,var(--sun));color:var(--jungle);font-weight:800;font-size:14px;letter-spacing:.2px;text-decoration:none;border:2px solid var(--jungle);box-shadow:0 3px 0 var(--orange),0 8px 16px rgba(0,0,0,.25);transition:transform .15s,box-shadow .15s}
+.keys .mapa:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--orange),0 12px 20px rgba(0,0,0,.3)}
+.keys .mapa:active{transform:translateY(2px);box-shadow:0 1px 0 var(--orange),0 4px 8px rgba(0,0,0,.25)}
+.keys .mapa:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.keys .mapa .pin{width:28px;height:28px;padding:5px;border-radius:50%;background:var(--jungle);stroke:var(--sun);stroke-width:2.2}
+.keys .mapa .go{width:18px;height:18px;padding:0;border-radius:0;background:none;stroke:var(--jungle);stroke-width:2.6;transition:transform .15s}
+.keys .mapa:hover .go{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){.keys .mapa,.keys .mapa .go{transition:none}}
+.keys b{display:block;font-size:19px;line-height:1.2}
+.keys .dest{flex-direction:column;justify-content:center;text-align:center;gap:8px;padding:18px 16px}
+.keys .dest>span{display:flex;flex-direction:column;align-items:stretch;width:max-content;max-width:100%}
+.keys .dest .mapa{display:flex;width:100%;justify-content:center;box-sizing:border-box;padding:8px 14px}
+.keys .dest .mapa .go{margin-left:auto}
+.keys .dest .mapa .pin{margin-right:auto}
+@media (min-width:640px){.keys{grid-template-columns:repeat(3,1fr)}.keys .dest{grid-column:2}}
+.keys small.det{font-size:13px;line-height:1.35;color:#e3efdf}
+.keys b+small.det{margin-top:3px}
+.itin{max-width:760px;margin-top:16px;border:2px solid var(--line);border-radius:18px;padding:4px 16px;background:light-dark(#fff,#123024)}
+.itin summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;font-weight:800;font-size:18px;color:light-dark(var(--jungle),var(--sun))}
+.itin summary::-webkit-details-marker{display:none}
+.itin summary::after{content:"+";display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--sun);color:var(--jungle);font-size:24px;line-height:1;flex:none}
+.itin[open] summary::after{content:"–"}
+.itin summary:focus-visible{outline:3px solid var(--orange);outline-offset:4px;border-radius:8px}
+.itin[open]{padding-bottom:14px}
+.tl{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:0;max-width:760px}
+.tl li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:16px;align-items:center;padding:10px 0 10px 40px;border-left:4px solid var(--leaf);margin-left:22px;position:relative;min-height:62px}
+.tl .ti{position:absolute;left:-24px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:var(--sun);border:3px solid var(--bg);display:grid;place-items:center}
+.tl .ti svg{width:24px;height:24px;fill:none;stroke:var(--jungle);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tl .ig{display:inline-block;margin-top:4px;font-weight:800;color:var(--leaf);padding:6px 0}
+.tl b{font-family:"Lilita One",sans-serif;font-weight:400;font-size:21px;color:var(--wood)}
+.cam{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:18px;background:light-dark(#fff3e2,#2a2412);border:2px solid var(--orange);border-radius:20px;padding:18px 22px;max-width:760px}
+.cam b{font-family:"Lilita One",sans-serif;font-weight:400;font-size:24px;color:light-dark(var(--jungle),var(--sun))}
+.cam p{margin:4px 0 0;font-size:17px}
+.camic{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--soft)}
+.camic svg{width:58px;height:58px;padding:11px;border-radius:16px;background:var(--sun);fill:none;stroke:var(--jungle);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:560px){.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+/* hero */
+.hero{background:linear-gradient(160deg,#0f3b27,#1d5a34);color:#fff}
+.hero h1{font-size:clamp(36px,5.4vw,56px);color:var(--sun)}
+.hero p.lead{font-size:18px;max-width:34em;color:#e7f1e4}
+.portada{position:relative;overflow:hidden;min-height:clamp(340px,62vh,560px);display:flex;align-items:flex-end;background:var(--jungle);color:#fff;isolation:isolate}
+.portada-img{position:absolute;inset:-12% 0 auto 0;width:100%;height:124%;object-fit:cover;z-index:-2;will-change:transform}
+.portada::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,59,39,.15) 0%,rgba(15,59,39,.45) 45%,rgba(15,59,39,.95) 100%)}
+.portada-txt{width:100%;padding:0 max(5vw,16px) 44px}
+.portada .welcome{text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.portada h1{font-size:clamp(40px,7vw,76px);color:var(--sun);margin:0;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.portada .kick{text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.portada .chip{display:inline-block;margin:12px 0 0;padding:8px 16px;border-radius:14px;background:var(--sun);color:var(--jungle);font-weight:800;font-size:16px}
+.credito{position:absolute;right:12px;bottom:8px;font-size:10px;color:rgba(255,255,255,.55);text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.intro{display:grid;gap:24px;align-items:start}
+@media (min-width:860px){.intro{grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr)}}
+.sobre{font-size:26px;color:var(--sun);margin:0 0 12px}
+.precio{background:rgba(255,255,255,.08);border:2px solid var(--sun);border-radius:22px;padding:22px;display:grid;gap:8px;justify-items:start}
+.precio small{color:#cfe3c9;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.precio .price{margin:0}
+.precio .incl{margin:0 0 8px;color:#e7f1e4;font-size:15px;line-height:1.45}
+.precio .btn{width:100%;justify-content:center;text-align:center}
+@media (max-width:560px){.credito{left:12px;right:auto}.portada-txt{padding-bottom:40px}}
+.hero .puntos{font-size:18px;max-width:34em;color:#e7f1e4;margin:0 0 14px;padding-left:1.3em;list-style:none}
+.hero .puntos li{position:relative;margin-bottom:8px;line-height:1.5}
+.hero .puntos li::before{content:"";position:absolute;left:-1.1em;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--sun)}
+.hero .alerta{display:flex;align-items:center;gap:12px;max-width:34em;margin:0 0 8px;padding:12px 16px;border-radius:14px;background:rgba(242,138,28,.18);border:2px solid var(--orange);color:#fff;font-size:17px;line-height:1.4}
+.hero .alerta svg{flex:none;width:30px;height:30px;fill:var(--sun);stroke:var(--jungle);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px;padding:0;list-style:none}
+.facts li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:8px 14px;border-radius:12px;font-weight:700}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.price strong{font-family:"Lilita One",sans-serif;font-weight:400;font-size:clamp(34px,4.5vw,46px);color:var(--orange)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:999px;border:0;background:var(--orange);color:#1b1206;font:800 17px Nunito,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.06)}
+.btn.alt{background:var(--sun)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.note{font-size:13px;opacity:.8;margin-top:10px}
+
+.kick{font-weight:800;color:var(--orange);margin:0 0 6px;font-size:18px}
+.ev h2{font-size:clamp(30px,3.6vw,42px);color:light-dark(var(--jungle),var(--sun))}
+.sub{color:var(--soft);max-width:40em;margin-top:0}
+.evs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.evc{position:relative;display:grid;gap:4px;text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.evc.off{opacity:.65;cursor:default}
+.opt:has(input:disabled){opacity:.55;cursor:not-allowed}
+.evc:first-child{border-color:var(--orange);background:light-dark(#fff3e2,#2a2412)}
+.evc .d{font-weight:800;color:var(--wood)}
+.evc b{font-family:"Lilita One",sans-serif;font-weight:400;font-size:24px;line-height:1.1}
+.evc .pr{font-weight:800;color:var(--leaf)}
+.evc em{position:absolute;top:14px;right:14px;font-style:normal;font-size:13px;background:var(--line);padding:2px 10px;border-radius:999px}
+/* includes */
+.inc{background:var(--sun);color:#1f2a12}
+.inc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;align-items:start}
+.inc h2{font-size:clamp(30px,3.6vw,42px);color:var(--jungle)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.grid div{background:#fff6c9;border-radius:16px;padding:16px 18px}
+.grid h3{font-size:20px;color:var(--wood);margin-bottom:4px}
+.grid p{margin:0}
+.noinc{grid-column:2;margin:4px 0 0;font-size:17px;background:#fff6c9;border-radius:14px;padding:12px 16px}
+@media(max-width:820px){.noinc{grid-column:auto}}
+.inc{position:relative;overflow:hidden}
+.inc .wrap{position:relative;z-index:1}
+.leaves{position:absolute;width:220px;height:200px;pointer-events:none}
+.leaves svg{position:absolute;width:150px;height:62px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.18))}
+.leaves .l1{top:30px;left:40px;transform:rotate(-35deg)}
+.leaves .l2{top:80px;left:70px;transform:rotate(10deg)}
+.leaves .l3{top:110px;left:10px;transform:rotate(60deg)}
+.leaves.tr{top:-30px;right:-40px;transform:rotate(150deg)}
+.leaves.bl{bottom:-40px;left:-40px}
+.grid div{position:relative;padding-top:20px}
+.ic{position:relative;display:inline-block;width:56px;height:56px;margin:0 0 10px 6px}
+.ic .lf{position:absolute;width:70px;height:30px;left:-16px;top:-6px;transform:rotate(-30deg)}
+.ic svg:last-child{position:relative;width:56px;height:56px;padding:12px;border-radius:50%;background:var(--jungle);fill:none;stroke:var(--sun);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;box-shadow:0 4px 10px rgba(15,59,39,.25)}
+@media(max-width:600px){.leaves{transform-origin:center;scale:.7}}
+
+/* plan */
+.plan h2{font-size:clamp(30px,3.6vw,42px);color:light-dark(var(--jungle),var(--sun))}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;counter-reset:s;margin-top:18px}
+.steps div{border-top:5px solid var(--leaf);padding:12px 14px 4px 0}
+.steps b{display:block;font-family:"Lilita One",sans-serif;font-weight:400;font-size:24px;color:var(--orange)}
+
+/* form */
+.reg{background:light-dark(#f3ead0,#0e2a1d)}
+.reg .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;max-width:900px}
+.reg h2{font-size:clamp(30px,3.6vw,42px);color:light-dark(var(--jungle),var(--sun))}
+form,.side{background:var(--card);border-radius:22px;padding:clamp(18px,3vw,32px);box-shadow:0 10px 30px rgba(15,59,39,.12)}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-family:"Lilita One",sans-serif;font-size:22px;color:var(--wood);margin-bottom:10px;padding:0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+label{display:block;font-weight:700;font-size:15px}
+input,select,textarea{width:100%;margin-top:6px;min-height:46px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:light-dark(#fffdf6,#0b2219);color:var(--ink);font:16px Nunito,sans-serif}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--orange);outline:none}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font-weight:600}
+.opt input{width:22px;height:22px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--orange)}
+.opt:has(input:checked){border-color:var(--orange);background:light-dark(#fff3e2,#2a2412)}
+.opt small{display:block;font-weight:400;color:var(--soft)}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin-top:10px}
+.check input{width:22px;height:22px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--leaf)}
+.err{color:#c4351b;font-size:14px;font-weight:700;min-height:1em}
+.side h3{font-size:24px;color:var(--wood)}
+.sum{display:grid;gap:8px;margin:0 0 16px}
+.sum div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.sum .tot{border:0;font-weight:800;font-size:19px}
+.sum .tot span:last-child{color:var(--orange)}
+.cupos{height:12px;border-radius:999px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.cupos i{display:block;height:100%;background:var(--leaf)}
+.pend{background:light-dark(#fff3e2,#2a2412);border-radius:14px;padding:12px 14px;font-size:14px;margin-top:14px}
+
+.stepper{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.stepper li{position:relative;text-align:center}
+.stepper li:not(:last-child)::after{content:"";position:absolute;top:21px;left:calc(50% + 24px);right:calc(-50% + 24px);height:4px;border-radius:2px;background:var(--line)}
+.stepper li.done:not(:last-child)::after{background:var(--leaf)}
+.stepper button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:6px;width:100%;min-height:44px}
+.stepper button:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:8px}
+.stepper i{font-style:normal;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--line);color:var(--soft);font-family:"Lilita One",sans-serif;font-size:19px}
+.stepper span{font-size:14px;font-weight:700;color:var(--soft)}
+.stepper li.done i{background:var(--leaf);color:#fff}
+.stepper li.cur i{background:var(--orange);color:#1b1206;box-shadow:0 0 0 5px light-dark(#ffe0bd,#4a3415)}
+.stepper li.cur span{color:var(--ink)}
+.stepper li.lock button{cursor:default}
+.step{display:none}.step.on{display:block}
+.nav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.nav .btn{flex:1 1 160px}
+input[aria-invalid=true],select[aria-invalid=true]{border-color:#c4351b}
+.rv{display:grid;gap:12px;margin-bottom:14px}
+.rv section{border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.rv header{all:unset;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.rv h4{margin:0;font-family:"Lilita One",sans-serif;font-weight:400;font-size:19px;color:var(--wood)}
+.rv button{all:unset;cursor:pointer;color:var(--leaf);font-weight:800;padding:8px 4px}
+.rv button:focus-visible{outline:3px solid var(--orange)}
+.rv dl{margin:0;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 12px;font-size:15px}
+.rv .cmp{padding:8px 14px}
+.rv .cmp header{margin-bottom:2px}
+.rv .cmp p{margin:0;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
+.rv dt{color:var(--soft)}.rv dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+@media(max-width:560px){.stepper span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.stepper i{width:36px;height:36px}.stepper li:not(:last-child)::after{top:18px;left:calc(50% + 20px);right:calc(-50% + 20px)}.rv dl{grid-template-columns:minmax(0,1fr)}.rv dd{margin-bottom:6px}}
+/* done */
+#ok{display:none}
+#ok.show{display:block}
+#ok:focus,#fin6:focus{outline:none}
+#fin6{display:none}#fin6.show{display:block}
+.wabtn{width:100%;gap:10px;background:#25d366;color:#06301a;font-size:18px}
+.wabtn .wa{width:26px;height:26px}
+.aviso{background:light-dark(#fde8e3,#3a1812);border-left:5px solid #c4351b;border-radius:10px;padding:10px 14px;color:light-dark(#8a2412,#ffb4a3);font-size:16px}
+#wa-nota{font-size:15px;margin:10px 0}
+.plan-b{margin-top:16px;border:2px dashed var(--line);border-radius:14px;padding:12px 16px}
+.plan-b p{margin:4px 0 10px}
+form.fin .step,form.fin .nav,form.fin #err{display:none}
+.pay{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:20px;align-items:center;background:light-dark(#fff3e2,#2a2412);border:2px solid var(--orange);border-radius:18px;padding:16px;margin:10px 0 16px}
+.qrf{margin:0}
+.qrf figcaption{margin-top:8px;text-align:center;background:#fff;color:#14281d;border-radius:10px;padding:8px;font-size:16px}
+.pay img{border-radius:12px;background:#fff;padding:6px;width:100%;height:auto}
+.pay small{display:block;color:var(--soft)}
+.pay strong{font-family:"Lilita One",sans-serif;font-weight:400;font-size:40px;color:var(--orange);line-height:1.1}
+.pay p{margin:6px 0}
+.llave{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:20px}
+.btn.sm{min-height:44px;padding:8px 16px;font-size:15px}
+.paso{font-weight:700}
+.phone{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px}
+.phone .cc{text-align:center;font-weight:800}
+.sub4{margin:18px 0 10px;font-size:17px}
+.efec{display:none;background:light-dark(#fff3e2,#2a2412);border:2px solid var(--orange);border-radius:18px;padding:16px 18px;margin:10px 0 16px}
+.efec small{display:block;color:var(--soft)}
+.efec strong{font-family:"Lilita One",sans-serif;font-weight:400;font-size:40px;color:var(--orange);line-height:1.1}
+.efec p{margin:6px 0 0}
+.abajo{margin:20px 0 0;padding-top:16px;border-top:2px dashed var(--line);font-weight:800;font-size:17px;text-align:center;color:light-dark(var(--jungle),var(--sun))}
+.abajo::after{content:" ↓"}
+.hint{font-size:14px;color:var(--soft)}
+@media(max-width:560px){.pay{grid-template-columns:minmax(0,1fr)}.qrf{max-width:260px;margin:0 auto}}
+#fin6 pre,#ok pre{white-space:pre-wrap;background:light-dark(#fffdf6,#0b2219);border:2px dashed var(--line);border-radius:14px;padding:14px;font:15px/1.5 Nunito,sans-serif}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+
+footer{background:var(--jungle);color:#d8e6d4;text-align:center;font-size:15px}
+footer b{color:var(--sun)}
+
+@media(max-width:820px){.inc .wrap,.reg .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3e35a"/><stop offset="1" stop-color="#6fb43c"/></linearGradient>
+<linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#58c27a"/><stop offset="1" stop-color="#1f7a46"/></linearGradient>
+<symbol id="leafA" viewBox="0 0 120 50"><path d="M2 25C30-4 88-6 118 25 88 56 30 54 2 25z" fill="url(#gA)"/><path d="M4 25h112M30 25l14-12M30 25l14 12M55 25l14-14M55 25l14 14M80 25l13-11M80 25l13 11" stroke="#f6f7b5" stroke-width="1.6" fill="none" opacity=".75"/></symbol>
+<symbol id="leafB" viewBox="0 0 120 50"><path d="M2 25C30-4 88-6 118 25 88 56 30 54 2 25z" fill="url(#gB)"/><path d="M4 25h112M30 25l14-12M30 25l14 12M55 25l14-14M55 25l14 14M80 25l13-11M80 25l13 11" stroke="#c9f0cf" stroke-width="1.6" fill="none" opacity=".7"/></symbol>
+</defs></svg>
+<header>
+  <img class="logo" src="logo.webp" alt="FotoAventura por el Caribe, @fotoaventura_caribe" width="1100" height="504">
+  <a href="#inscripcion">Inscribirme</a>
+</header>
+
+<section class="portada" aria-labelledby="titulo">
+  <img class="portada-img" id="portadaImg" src="banner.webp" alt="Artesana del Atlántico trabajando entre máscaras y artesanías de colores" width="570" height="378">
+  <div class="portada-txt wrap">
+    <p class="welcome">Bienvenido a tu próxima aventura de fotografía y naturaleza en el Atlántico y la región Caribe.</p>
+    <p class="kick">Próxima fotoaventura</p>
+    <h1 id="titulo">Festival de Guailato</h1>
+    <p class="chip">Domingo 20 de diciembre · Galapa, Atlántico</p>
+  </div>
+  <small class="credito">*Imagen tomada de la página de la Gobernación del Atlántico</small>
+</section>
+
+<section class="hero band">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <h2 class="sobre">Sobre esta fotoaventura</h2>
+        <ul class="puntos">
+          <li>Un recorrido por senderos naturales entre Guaimaral y Paluato, con retos fotográficos, un concurso de fotografía y, al final, todo el ambiente del Festival de Guailato.</li>
+          <li>En esta fotoaventura podrás participar en un concurso de fotografía para principiantes. Además, antes del concurso se dará un pequeño taller de fotografía.</li>
+        </ul>
+        <p class="alerta" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.01"/></svg><span><b>Importante:</b> lleva dinero en efectivo, ya que la señal es intermitente. Así podrás comprar artesanías y apoyar a la comunidad de esta zona.</span></p>
+      </div>
+      <aside class="precio">
+        <small>Valor por persona</small>
+        <div class="price"><strong id="p-hero">$50.000</strong></div>
+        <p class="incl">Incluye transporte ida y regreso desde la puerta principal del C. C. Mall Plaza, Barranquilla.</p>
+        <a class="btn" href="#inscripcion">Reservar mi cupo</a>
+      </aside>
+    </div>
+    <div class="keys">
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 19v-1.5A4.5 4.5 0 0 1 8 13h2a4.5 4.5 0 0 1 4.5 4.5V19M15 13.6a3.8 3.8 0 0 1 5.5 3.4V19"/></svg><span><small>Punto de encuentro</small><b>Puerta principal del C. C. Mall Plaza, Barranquilla</b></span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span><small>Hora de encuentro</small><b>5:00 a. m. · salida 5:30 a. m.</b></span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg><span><small>Día</small><b>Domingo 20 de diciembre</b></span></div>
+      <div class="dest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><small>Lugar de destino</small><b>Festival de Guailato</b><small class="det">(Finca Altos de las Palmas)</small><small class="det">(Frontera de Paluato y Guaimaral)</small><small class="det">25 minutos desde Barranquilla</small><a class="mapa" href="https://maps.app.goo.gl/VnhynECJnyyJHWMW6" target="_blank" rel="noopener" aria-label="Ir a mapa: ubicación del destino en Google Maps (abre en una pestaña nueva)"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Ir a mapa<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="plan band">
+  <div class="wrap">
+    <h2>Así será esta jornada</h2>
+    <details class="itin">
+      <summary>Ver el itinerario completo</summary>
+    <ol class="tl">
+      <li><i class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><b>Punto de encuentro</b><span>Puerta principal del C. C. Mall Plaza, Barranquilla</span></li>
+      <li><i class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 19v-1.5A4.5 4.5 0 0 1 8 13h2a4.5 4.5 0 0 1 4.5 4.5V19M15 13.6a3.8 3.8 0 0 1 5.5 3.4V19"/></svg></i><b>5:00 a. m.</b><span>Hora de encuentro</span></li>
+      <li><i class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="14" rx="2.5"/><path d="M4 11h16M8 21v-3.5M16 21v-3.5"/><circle cx="8" cy="14.5" r=".8"/><circle cx="16" cy="14.5" r=".8"/></svg></i><b>5:30 a. m.</b><span>Hora de salida hacia Galapa</span></li>
+      <li><i class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15c3 0 5-2 6-5 1-3 3.5-4.5 6-4l3 1.5-3 1c.5 4-2.5 8-8 8.5L4 18z"/><circle cx="15.5" cy="7.6" r=".6"/><path d="M9 17l-1 3M12 16.5l-.5 3.5"/></svg></i><b>6:00 a. m.</b><span>Inicio del recorrido: arranca el pajareo y el concurso de fotografía del Mariposario Bioparque Alas del Caribe</span></li>
+      <li><i class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.2l1.6-2.2h5.4l1.6 2.2h2.2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6"/></svg></i><b>En el sendero</b><span>Retos fotográficos durante el recorrido</span></li>
+      <li><i class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></i><b>9:00 a. m.</b><span>Fin del recorrido</span></li>
+      <li><i class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l18 0M5 5l2 5 2-5M11 5l2 5 2-5M17 5l2 5 2-5"/><path d="M9 21v-7l8-2v7"/><circle cx="7.5" cy="21" r="1.5"/><circle cx="15.5" cy="19" r="1.5"/></svg></i><b>9:00 a. m.</b><span>Apertura del Festival de Guailato en la Finca Altos de las Palmas, todo el día. Entrada gratis</span></li>
+      <li><i class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c-.8 1 .8 2-.2 3M12 3.5c-.8 1 .8 2-.2 3M4 21h12"/></svg></i><b>9:30 a. m.</b><span>Desayuno en el festival con la gastronomía local. Compra allá y apoya a las comunidades (no incluido)</span></li>
+      <li><i class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v13"/><path d="M12 10C10 5 4 3 3.5 7S7 12 12 12c-5 0-7 3-5.5 5.5S11 17 12 14c1 3 4 6 5.5 3.5S17 12 12 12c5 0 9-1 8.5-5S14 5 12 10z"/><path d="M10.5 4.5L12 7l1.5-2.5"/></svg></i><b>10:00 a. m.</b><span>Recorrido al Mariposario Bioparque Alas del Caribe. Ingreso $20.000, no incluido en el paquete. <a class="ig" href="https://www.instagram.com/mariposariodelatlantico/" target="_blank" rel="noopener">Ver el Mariposario Bioparque Alas del Caribe en Instagram</a></span></li>
+      <li><i class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2.5 1-3.5 4-3.5 7.5 0 1.5.8 2.5 2 2.5H17"/></svg></i><b>12:00 m.</b><span>Hora de almuerzo y disfrutar la zona de pícnic</span></li>
+      <li><i class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4v3h-4z"/></svg></i><b>2:00 p. m.</b><span>Premiación del concurso de fotografía en el Mariposario Bioparque Alas del Caribe</span></li>
+      <li><i class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="14" rx="2.5"/><path d="M4 11h16M8 21v-3.5M16 21v-3.5"/><circle cx="8" cy="14.5" r=".8"/><circle cx="16" cy="14.5" r=".8"/></svg></i><b>2:30 p. m.</b><span>Salida de Galapa y regreso a la puerta principal del C. C. Mall Plaza, Barranquilla</span></li>
+    </ol>
+    </details>
+    <div class="cam">
+      <div class="camic">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5.5h3M11 18.5h2"/></svg>
+        <span>o</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.2l1.6-2.2h5.4l1.6 2.2h2.2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6"/></svg>
+      </div>
+      <div><b>Celular o cámara, tú eliges</b><p>Aquí lo que importa es la creatividad. Trae el equipo que tengas y disfruta de nuestra diversidad.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="inc band">
+  <div class="leaves tr" aria-hidden="true"><svg class="l1" viewBox="0 0 120 50" aria-hidden="true"><use href="#leafA"/></svg><svg class="l2" viewBox="0 0 120 50" aria-hidden="true"><use href="#leafB"/></svg><svg class="l3" viewBox="0 0 120 50" aria-hidden="true"><use href="#leafA"/></svg></div>
+  <div class="leaves bl" aria-hidden="true"><svg class="l1" viewBox="0 0 120 50" aria-hidden="true"><use href="#leafA"/></svg><svg class="l2" viewBox="0 0 120 50" aria-hidden="true"><use href="#leafB"/></svg><svg class="l3" viewBox="0 0 120 50" aria-hidden="true"><use href="#leafA"/></svg></div>
+  <div class="wrap">
+    <h2>Qué incluye tu inscripción</h2>
+    <div class="grid">
+      <div><span class="ic"><svg class="lf" viewBox="0 0 120 50" aria-hidden="true"><use href="#leafB"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="14" rx="2.5"/><path d="M4 11h16M8 21v-3.5M16 21v-3.5"/><circle cx="8" cy="14.5" r=".8"/><circle cx="16" cy="14.5" r=".8"/></svg></span><h3>Transporte ida y regreso</h3><p>Desde la puerta principal del C. C. Mall Plaza, Barranquilla hasta el sitio de la fotoaventura, y de vuelta.</p></div>
+      <div><span class="ic"><svg class="lf" viewBox="0 0 120 50" aria-hidden="true"><use href="#leafB"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h3>Salida de regreso a las 2:30 p. m.</h3><p>Después de la premiación salimos de Galapa y volvemos juntos a la puerta principal del C. C. Mall Plaza, Barranquilla.</p></div>
+      <div><span class="ic"><svg class="lf" viewBox="0 0 120 50" aria-hidden="true"><use href="#leafA"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.2l1.6-2.2h5.4l1.6 2.2h2.2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6"/></svg></span><h3>Taller de fotografía</h3><p>Con Edgar Molina, EamsOne.</p></div>
+      <div><span class="ic"><svg class="lf" viewBox="0 0 120 50" aria-hidden="true"><use href="#leafB"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4v3h-4z"/></svg></span><h3>Concurso de fotografía</h3><p>Participa en el concurso de fotografía de la jornada.</p></div>
+    </div>
+    <p class="noinc"><b>No incluye:</b> desayuno, almuerzo ni ingreso al Mariposario Bioparque Alas del Caribe ($20.000).</p>
+  </div>
+</section>
+
+<section class="reg band" id="inscripcion">
+  <div class="wrap">
+    <div>
+      <h2>Inscríbete</h2>
+      <form id="form" novalidate>
+        <ol class="stepper" id="stepper">
+          <li data-s="0"><button type="button"><i>1</i><span>Aventura</span></button></li>
+          <li data-s="1"><button type="button"><i>2</i><span>Tus datos</span></button></li>
+          <li data-s="2"><button type="button"><i>3</i><span>Emergencia</span></button></li>
+          <li data-s="3"><button type="button"><i>4</i><span>Pago</span></button></li>
+          <li data-s="4"><button type="button"><i>5</i><span>Revisar</span></button></li>
+          <li data-s="5"><button type="button"><i>6</i><span>Comprobante</span></button></li>
+        </ol>
+
+        <fieldset class="step" data-step="0">
+          <legend>Elige tu fotoaventura</legend>
+          <div class="opts" id="fechas"></div>
+          <div class="row" style="margin-top:14px">
+            <label for="cuantos">Personas en esta inscripción
+              <select id="cuantos" name="cuantos"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-step="1">
+          <legend>Tus datos</legend>
+          <div class="row">
+            <label for="nombre">Nombre completo<input id="nombre" name="nombre" autocomplete="name" required></label>
+            <label for="doc">Documento de identidad<input id="doc" name="doc" inputmode="numeric" required data-v="doc"></label>
+            <label for="nac">Fecha de nacimiento<input id="nac" name="nac" type="date" required data-v="nac"></label>
+            <label for="tel">Celular / WhatsApp<span class="phone"><input id="telCC" class="cc" value="+57" inputmode="tel" maxlength="5" aria-label="Indicativo del país"><input id="tel" name="tel" type="tel" inputmode="numeric" autocomplete="tel-national" required data-v="cel" data-cc="telCC" placeholder="3001234567" maxlength="14"></span></label>
+            <label for="email">Correo electrónico<input id="email" name="email" type="email" autocomplete="email" required data-v="mail"></label>
+            <label for="ciudad">Ciudad<select id="ciudad" name="ciudad"></select></label>
+            <label for="equipo">¿Con qué vas a fotografiar?
+              <select id="equipo" name="equipo"><option>Celular</option><option>Cámara compacta</option><option>Cámara réflex o mirrorless</option></select></label>
+            <label for="nivel">Tu experiencia en fotografía
+              <select id="nivel" name="nivel"><option>Principiante</option><option>Intermedio</option><option>Avanzado</option></select></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-step="2">
+          <legend>Salud y emergencia</legend>
+          <div class="row">
+            <label for="emNombre">Contacto de emergencia<input id="emNombre" name="emNombre" required></label>
+            <label for="emTel">Teléfono de emergencia<span class="phone"><input id="emTelCC" class="cc" value="+57" inputmode="tel" maxlength="5" aria-label="Indicativo del país, emergencia"><input id="emTel" name="emTel" type="tel" inputmode="numeric" required data-v="tel" data-cc="emTelCC" placeholder="3001234567" maxlength="14"></span></label>
+            <label for="eps">EPS o seguro médico<input id="eps" name="eps"></label>
+          </div>
+          <label for="salud" style="margin-top:14px">Alergias, condiciones médicas o restricciones de alimentación<textarea id="salud" name="salud" placeholder="Escribe «ninguna» si no aplica"></textarea></label>
+        </fieldset>
+
+        <fieldset class="step" data-step="3">
+          <legend>Forma de pago</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="modo" id="modo-res" value="reserva" checked><span>Reservar con el 50 %<small>Pagas el resto el día de la actividad.</small></span></label>
+            <label class="opt"><input type="radio" name="modo" id="modo-tot" value="total"><span>Pago total<small>Tu cupo queda 100 % confirmado.</small></span></label>
+          </div>
+          <h4 class="sub4">Medio de pago</h4>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="medio" id="medio-qr" value="qr" checked><span>Transferencia Bre-B<small>Pagas con el QR o la llave al final de la inscripción.</small></span></label>
+            <label class="opt"><input type="radio" name="medio" id="medio-ef" value="efectivo"><span>Efectivo<small>Solo pago total. Coordinamos contigo la entrega por WhatsApp.</small></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-step="4">
+          <legend>Revisa que todo esté correcto</legend>
+          <div id="review"></div>
+          <label class="check" for="t1"><input type="checkbox" id="t1" required>Acepto los términos, la política de cancelación y declaro estar en condiciones físicas para la caminata.</label>
+          <label class="check" for="t2"><input type="checkbox" id="t2">Autorizo el uso de mi imagen en fotos y videos de la actividad en redes de FotoAventura.</label>
+        </fieldset>
+
+        <p class="err" id="err" role="alert"></p>
+        <div class="nav">
+          <button class="btn ghost" type="button" id="atras">Atrás</button>
+          <button class="btn" type="button" id="sig">Siguiente</button>
+          <button class="btn" type="submit" id="confirmar">Confirmar inscripción</button>
+        </div>
+        <div id="ok" tabindex="-1">
+        <h3 id="ok-tit">¡Listo! Ahora paga para asegurar tu cupo</h3>
+        <div class="efec" id="efec"><small id="ef-lbl">Valor a pagar en efectivo</small><strong id="ef-val">$25.000</strong><p>Envíanos el resumen por WhatsApp y te diremos cómo y dónde entregar el pago para confirmar tu cupo.</p></div>
+        <div class="pay" id="paybox">
+          <figure class="qrf">
+            <img src="qr.png" alt="Código QR de pago Bre-B Bancolombia" width="668" height="668">
+            <figcaption>Llave Bre-B: <b>@edgarm277</b></figcaption>
+          </figure>
+          <div>
+            <small id="pay-lbl">Valor a pagar</small>
+            <strong id="pay-val">$25.000</strong>
+            <p>Escanea el QR desde la app de tu banco o transfiere a la llave Bre-B:</p>
+            <p class="llave"><b>@edgarm277</b> <button class="btn ghost sm" type="button" id="copllave">Copiar llave</button></p>
+            <p>Bancolombia · Bre-B</p>
+            <p class="dl"><a class="btn sm" id="bajarqr" href="qr.png" download="QR-pago-FotoAventura.png" target="_blank" rel="noopener">Descargar QR</a></p>
+            <p class="hint" id="qrhint">En el celular también puedes mantener presionado el QR y elegir «Guardar imagen».</p>
+          </div>
+        </div>
+        <p class="paso" id="paso">Después de realizar el pago, da clic en <b>Siguiente</b>.</p>
+        <button class="btn" type="button" id="sig6" style="width:100%">Siguiente</button>
+        </div>
+        <div id="fin6" tabindex="-1">
+          <h3 id="f6-tit">Adjunta el comprobante de pago por WhatsApp</h3>
+          <p id="f6-txt">Este es el resumen de tu inscripción. Envíalo junto con la foto o captura de tu comprobante de pago para confirmar tu cupo.</p>
+          <p class="aviso" id="f6-aviso"><b>Si este resumen es enviado sin comprobante de transferencia no será válido.</b></p>
+          <pre id="resumen"></pre>
+          <a class="btn wabtn" id="wa" href="#" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.9a8.1 8.1 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.1 8.1 0 1 1 12 20.1zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg><span id="wa-txt">Enviar comprobante de pago</span></a>
+          <p class="hint" id="wa-nota">Al dar clic en <b>Enviar comprobante de pago</b> se te redirigirá al WhatsApp de FotoAventura Caribe. Si el botón no funciona, copia el resumen y envíalo, junto con tu comprobante, a la línea de WhatsApp <b>+57 316 335 5997</b>.</p>
+          <button class="btn ghost sm" type="button" id="copiar">Copiar resumen</button>
+          <button class="btn ghost" type="button" id="otra" style="width:100%;margin-top:14px">Nueva inscripción</button>
+        </div>
+        <p class="abajo">Aquí abajo verás el resumen de la transacción:</p>
+      </form>
+    </div>
+
+    <aside class="side">
+      <h3>Tu reserva</h3>
+      <div class="sum">
+        <div><span>Fotoaventura</span><span id="s-ev">—</span></div>
+        <div><span>Fecha</span><span id="s-fecha">—</span></div>
+        <div><span>Personas</span><span id="s-pers">1</span></div>
+        <div><span>Precio por persona</span><span id="s-precio">$50.000</span></div>
+        <div><span>Total actividad</span><span id="s-total">$50.000</span></div>
+        <div class="tot"><span id="s-lbl">A pagar hoy (50 %)</span><span id="s-hoy">$25.000</span></div>
+      </div>
+      <div><b id="s-cupos">20 de 20 cupos disponibles</b></div>
+      <div class="cupos"><i id="s-bar" style="width:0%"></i></div>
+      <p class="pend"><b>Política de cancelación:</b> si cancelas con 72 horas o más de anticipación te devolvemos la reserva o la pasamos a otra fecha. Si la actividad se cancela por clima, reprogramamos sin costo.</p>
+      <p class="note">Cupos y política de cancelación por confirmar.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="ev band">
+  <div class="wrap">
+    <h2>Próximas fotoaventuras</h2>
+    <p class="sub">Paseos de aventura, fotografía y senderos naturales por el Atlántico y la región Caribe, varias salidas al mes.</p>
+    <div class="evs" id="evs"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <p><b>FotoAventura por el Caribe</b> · Instagram <a href="https://www.instagram.com/fotoaventura_caribe/" target="_blank" rel="noopener">@fotoaventura_caribe</a></p>
+</footer>
+
+<script>
+{
+const WHATSAPP = "573163355997";
+// Agrega aquí cada fotoaventura del mes. ejemplo:true muestra la etiqueta "Ejemplo".
+const FECHAS = [
+  {id:"guailato", nombre:"Festival de Guailato", municipio:"Galapa", lugar:"Guaimaral – Paluato, Atlántico", txt:"Domingo 20 de diciembre de 2026", corto:"Dom 20 dic", precio:50000, cupo:20, ocupados:0},
+  {id:"minca", nombre:"Fotoaventura a Minca", municipio:"Santa Marta", lugar:"Minca, Magdalena", txt:"Enero de 2027", corto:"Enero", precio:0, cupo:0, ocupados:0, cerrado:true}
+];
+const $ = i => document.getElementById(i);
+const cop = n => "$" + n.toLocaleString("es-CO");
+
+$("evs").innerHTML = FECHAS.map(f => `<a class="evc${f.cerrado?" off":""}" href="${f.cerrado?"#":"#inscripcion"}" data-id="${f.id}"><span class="d">${f.corto}</span><b>${f.nombre}</b><span>${f.lugar}</span><span class="pr">${f.cerrado?"No disponible por el momento":cop(f.precio)}</span></a>`).join("");
+$("evs").addEventListener("click", e => { const a = e.target.closest(".evc"); if (!a) return; const x = $("fecha-"+a.dataset.id); if (x.disabled) { e.preventDefault(); return; } x.checked = true; calc(); });
+$("fechas").innerHTML = FECHAS.map((f,i) => {
+  const libres = f.cupo - f.ocupados;
+  return `<label class="opt" for="fecha-${f.id}"><input type="radio" name="fecha" id="fecha-${f.id}" value="${f.id}" ${i===0?"checked":""} ${f.cerrado||libres<=0?"disabled":""}><span>${f.nombre}<small>${f.txt} · ${f.lugar} · ${f.cerrado?"No disponible por el momento":cop(f.precio)+" · "+(libres>0?libres+" cupos":"Agotado")}</small></span></label>`;
+}).join("");
+
+function syncMedio(){
+  const ef = $("medio-ef")?.checked;
+  if (!$("modo-res")) return;
+  $("modo-res").disabled = !!ef;
+  if (ef) $("modo-tot").checked = true;
+}
+function calc(){
+  syncMedio();
+  const f = FECHAS.find(x => $("fecha-"+x.id).checked) || FECHAS[0];
+  const n = +$("cuantos").value;
+  const PRECIO = f.precio;
+  const total = PRECIO*n;
+  const tot = $("modo-tot").checked;
+  const libres = f.cupo - f.ocupados;
+  $("s-ev").textContent = f.nombre + ", " + f.municipio;
+  $("s-fecha").textContent = f.corto;
+  $("s-pers").textContent = n;
+  $("s-precio").textContent = cop(PRECIO);
+  $("s-total").textContent = cop(total);
+  $("s-lbl").textContent = tot ? "A pagar hoy (total)" : "A pagar hoy (50 %)";
+  $("s-hoy").textContent = cop(tot ? total : total/2);
+  $("s-cupos").textContent = libres + " de " + f.cupo + " cupos disponibles";
+  $("s-bar").style.width = (f.ocupados/f.cupo*100) + "%";
+  $("p-hero").textContent = cop(FECHAS[0].precio);
+  return {f,n,total,tot};
+}
+$("form").addEventListener("input", calc);
+$("form").addEventListener("change", calc);
+calc();
+
+const fon = i => $(i + "CC").value + " " + digits($(i).value);
+document.querySelectorAll(".phone input").forEach(x => x.addEventListener("input", () => {
+  if (x.classList.contains("cc")) { const d = x.value.replace(/\D/g, "").slice(0, 4); x.value = "+" + d; }
+  else x.value = x.value.replace(/\D/g, "");
+}));
+const efectivo = () => $("medio-ef").checked;
+const medioTxt = () => efectivo() ? "Efectivo" : "Transferencia Bre-B (@edgarm277)";
+function resumen(){
+  const c = calc(), v = i => $(i).value.trim();
+  const nac = v("nac") ? new Date(v("nac") + "T12:00").toLocaleDateString("es-CO", {day:"numeric", month:"long", year:"numeric"}) : "—";
+  const pago = c.tot ? "Pago total: " + cop(c.total) : "Reserva 50 %: " + cop(c.total/2) + " (total " + cop(c.total) + ")";
+  return [
+    "*INSCRIPCIÓN · FOTOAVENTURA CARIBE*",
+    "",
+    "*Fotoaventura*",
+    "• Evento: " + c.f.nombre + ", " + c.f.municipio,
+    "• Fecha: " + c.f.txt,
+    "• Lugar: " + c.f.lugar,
+    "• Personas: " + c.n,
+    "",
+    "*Participante*",
+    "• Nombre: " + v("nombre"),
+    "• Documento: " + v("doc"),
+    "• Nacimiento: " + nac,
+    "• Celular: " + fon("tel"),
+    "• Correo: " + v("email"),
+    "• Ciudad: " + (v("ciudad") || "—"),
+    "• Fotografía: " + v("equipo") + " · " + v("nivel"),
+    "",
+    "*Contacto de emergencia*",
+    "• " + v("emNombre") + " · " + fon("emTel"),
+    "• EPS: " + (v("eps") || "—"),
+    "• Salud: " + (v("salud") || "Ninguna"),
+    "",
+    "*Pago*",
+    "• " + pago,
+    "• Medio: " + medioTxt(),
+    "",
+    "Uso de imagen: " + ($("t2").checked ? "Sí autoriza" : "No autoriza")
+  ].join("\n");
+}
+
+const CIUDADES = {"Amazonas":["El Encanto","La Chorrera","La Pedrera","La Victoria","Leticia","Mirití - Paraná","Puerto Alegría","Puerto Arica","Puerto Nariño","Puerto Santander","Tarapacá"],"Antioquia":["Abejorral","Abriaquí","Alejandría","Amagá","Amalfi","Andes","Angelópolis","Angostura","Anorí","Anzá","Apartadó","Arboletes","Argelia","Armenia","Barbosa","Bello","Belmira","Betania","Betulia","Briceño","Buriticá","Cáceres","Caicedo","Caldas","Campamento","Cañasgordas","Caracolí","Caramanta","Carepa","Carolina","Caucasia","Chigorodó","Cisneros","Ciudad Bolívar","Cocorná","Concepción","Concordia","Copacabana","Dabeiba","Donmatías","Ebéjico","El Bagre","El Carmen de Viboral","El Santuario","Entrerríos","Envigado","Fredonia","Frontino","Giraldo","Girardota","Gómez Plata","Granada","Guadalupe","Guarne","Guatapé","Heliconia","Hispania","Itagüí","Ituango","Jardín","Jericó","La Ceja","La Estrella","La Pintada","La Unión","Liborina","Maceo","Marinilla","Medellín","Montebello","Murindó","Mutatá","Nariño","Nechí","Necoclí","Olaya","Peñol","Peque","Pueblorrico","Puerto Berrío","Puerto Nare","Puerto Triunfo","Remedios","Retiro","Rionegro","Sabanalarga","Sabaneta","Salgar","San Andrés de Cuerquía","San Carlos","San Francisco","San Jerónimo","San José de la Montaña","San Juan de Urabá","San Luis","San Pedro de los Milagros","San Pedro de Urabá","San Rafael","San Roque","San Vicente Ferrer","Santa Bárbara","Santa Fé de Antioquia","Santa Rosa de Osos","Santo Domingo","Segovia","Sonsón","Sopetrán","Támesis","Tarazá","Tarso","Titiribí","Toledo","Turbo","Uramita","Urrao","Valdivia","Valparaíso","Vegachí","Venecia","Vigía del Fuerte","Yalí","Yarumal","Yolombó","Yondó","Zaragoza"],"Arauca":["Arauca","Arauquita","Cravo Norte","Fortul","Puerto Rondón","Saravena","Tame"],"Archipiélago de San Andrés, Providencia y Santa Catalina":["Providencia","San Andrés"],"Atlántico":["Baranoa","Barranquilla","Campo de la Cruz","Candelaria","Galapa","Juan de Acosta","Luruaco","Malambo","Manatí","Palmar de Varela","Piojó","Polonuevo","Ponedera","Puerto Colombia","Repelón","Sabanagrande","Sabanalarga","Santa Lucía","Santo Tomás","Soledad","Suan","Tubará","Usiacurí"],"Bogotá, D.C.":["Bogotá, D.C."],"Bolívar":["Achí","Altos del Rosario","Arenal","Arjona","Arroyohondo","Barranco de Loba","Calamar","Cantagallo","Cartagena de Indias","Cicuco","Clemencia","Córdoba","El Carmen de Bolívar","El Guamo","El Peñón","Hatillo de Loba","Magangué","Mahates","Margarita","María La Baja","Montecristo","Morales","Norosí","Pinillos","Regidor","Río Viejo","San Cristóbal","San Estanislao","San Fernando","San Jacinto","San Jacinto del Cauca","San Juan Nepomuceno","San Martín de Loba","San Pablo","Santa Catalina","Santa Cruz de Mompox","Santa Rosa","Santa Rosa del Sur","Simití","Soplaviento","Talaigua Nuevo","Tiquisio","Turbaco","Turbaná","Villanueva","Zambrano"],"Boyacá":["Almeida","Aquitania","Arcabuco","Belén","Berbeo","Betéitiva","Boavita","Boyacá","Briceño","Buenavista","Busbanzá","Caldas","Campohermoso","Cerinza","Chinavita","Chiquinquirá","Chíquiza","Chiscas","Chita","Chitaraque","Chivatá","Chivor","Ciénega","Cómbita","Coper","Corrales","Covarachía","Cubará","Cucaita","Cuítiva","Duitama","El Cocuy","El Espino","Firavitoba","Floresta","Gachantivá","Gámeza","Garagoa","Guacamayas","Guateque","Guayatá","Güicán de la Sierra","Iza","Jenesano","Jericó","La Capilla","La Uvita","La Victoria","Labranzagrande","Macanal","Maripí","Miraflores","Mongua","Monguí","Moniquirá","Motavita","Muzo","Nobsa","Nuevo Colón","Oicatá","Otanche","Pachavita","Páez","Paipa","Pajarito","Panqueba","Pauna","Paya","Paz de Río","Pesca","Pisba","Puerto Boyacá","Quípama","Ramiriquí","Ráquira","Rondón","Saboyá","Sáchica","Samacá","San Eduardo","San José de Pare","San Luis de Gaceno","San Mateo","San Miguel de Sema","San Pablo de Borbur","Santa María","Santa Rosa de Viterbo","Santa Sofía","Santana","Sativanorte","Sativasur","Siachoque","Soatá","Socha","Socotá","Sogamoso","Somondoco","Sora","Soracá","Sotaquirá","Susacón","Sutamarchán","Sutatenza","Tasco","Tenza","Tibaná","Tibasosa","Tinjacá","Tipacoque","Toca","Togüí","Tópaga","Tota","Tunja","Tununguá","Turmequé","Tuta","Tutazá","Úmbita","Ventaquemada","Villa de Leyva","Viracachá","Zetaquira"],"Caldas":["Aguadas","Anserma","Aranzazu","Belalcázar","Chinchiná","Filadelfia","La Dorada","La Merced","Manizales","Manzanares","Marmato","Marquetalia","Marulanda","Neira","Norcasia","Pácora","Palestina","Pensilvania","Riosucio","Risaralda","Salamina","Samaná","San José","Supía","Victoria","Villamaría","Viterbo"],"Caquetá":["Albania","Belén de los Andaquíes","Cartagena del Chairá","Curillo","El Doncello","El Paujíl","Florencia","La Montañita","Milán","Morelia","Puerto Rico","San José del Fragua","San Vicente del Caguán","Solano","Solita","Valparaíso"],"Casanare":["Aguazul","Chámeza","Hato Corozal","La Salina","Maní","Monterrey","Nunchía","Orocué","Paz de Ariporo","Pore","Recetor","Sabanalarga","Sácama","San Luis de Palenque","Támara","Tauramena","Trinidad","Villanueva","Yopal"],"Cauca":["Almaguer","Argelia","Balboa","Bolívar","Buenos Aires","Cajibío","Caldono","Caloto","Corinto","El Tambo","Florencia","Guachené","Guapi","Inzá","Jambaló","La Sierra","La Vega","López de Micay","Mercaderes","Miranda","Morales","Padilla","Páez","Patía","Piamonte","Piendamó - Tunía","Popayán","Puerto Tejada","Puracé","Rosas","San Sebastián","Santa Rosa","Santander de Quilichao","Silvia","Sotará - Paispamba","Suárez","Sucre","Timbío","Timbiquí","Toribío","Totoró","Villa Rica"],"Cesar":["Aguachica","Agustín Codazzi","Astrea","Becerril","Bosconia","Chimichagua","Chiriguaná","Curumaní","El Copey","El Paso","Gamarra","González","La Gloria","La Jagua de Ibirico","La Paz","Manaure Balcón del Cesar","Pailitas","Pelaya","Pueblo Bello","Río de Oro","San Alberto","San Diego","San Martín","Tamalameque","Valledupar"],"Chocó":["Acandí","Alto Baudó","Atrato","Bagadó","Bahía Solano","Bajo Baudó","Bojayá","Carmen del Darién","Cértegui","Condoto","El Cantón del San Pablo","El Carmen de Atrato","El Litoral del San Juan","Istmina","Juradó","Lloró","Medio Atrato","Medio Baudó","Medio San Juan","Nóvita","Nuevo Belén de Bajirá","Nuquí","Quibdó","Río Iró","Río Quito","Riosucio","San José del Palmar","Sipí","Tadó","Unguía","Unión Panamericana"],"Córdoba":["Ayapel","Buenavista","Canalete","Cereté","Chimá","Chinú","Ciénaga de Oro","Cotorra","La Apartada","Lorica","Los Córdobas","Momil","Moñitos","Montelíbano","Montería","Planeta Rica","Pueblo Nuevo","Puerto Escondido","Puerto Libertador","Purísima de la Concepción","Sahagún","San Andrés de Sotavento","San Antero","San Bernardo del Viento","San Carlos","San José de Uré","San Pelayo","Tierralta","Tuchín","Valencia"],"Cundinamarca":["Agua de Dios","Albán","Anapoima","Anolaima","Apulo","Arbeláez","Beltrán","Bituima","Bojacá","Cabrera","Cachipay","Cajicá","Caparrapí","Cáqueza","Carmen de Carupa","Chaguaní","Chía","Chipaque","Choachí","Chocontá","Cogua","Cota","Cucunubá","El Colegio","El Peñón","El Rosal","Facatativá","Fómeque","Fosca","Funza","Fúquene","Fusagasugá","Gachalá","Gachancipá","Gachetá","Gama","Girardot","Granada","Guachetá","Guaduas","Guasca","Guataquí","Guatavita","Guayabal de Síquima","Guayabetal","Gutiérrez","Jerusalén","Junín","La Calera","La Mesa","La Palma","La Peña","La Vega","Lenguazaque","Machetá","Madrid","Manta","Medina","Mosquera","Nariño","Nemocón","Nilo","Nimaima","Nocaima","Pacho","Paime","Pandi","Paratebueno","Pasca","Puerto Salgar","Pulí","Quebradanegra","Quetame","Quipile","Ricaurte","San Antonio del Tequendama","San Bernardo","San Cayetano","San Francisco","San Juan de Rioseco","Sasaima","Sesquilé","Sibaté","Silvania","Simijaca","Soacha","Sopó","Subachoque","Suesca","Supatá","Susa","Sutatausa","Tabio","Tausa","Tena","Tenjo","Tibacuy","Tibirita","Tocaima","Tocancipá","Topaipí","Ubalá","Ubaque","Une","Útica","Venecia","Vergara","Vianí","Villa de San Diego de Ubaté","Villagómez","Villapinzón","Villeta","Viotá","Yacopí","Zipacón","Zipaquirá"],"Guainía":["Barrancominas","Cacahual","Inírida","La Guadalupe","Morichal","Pana Pana","Puerto Colombia","San Felipe"],"Guaviare":["Calamar","El Retorno","Miraflores","San José del Guaviare"],"Huila":["Acevedo","Agrado","Aipe","Algeciras","Altamira","Baraya","Campoalegre","Colombia","Elías","Garzón","Gigante","Guadalupe","Hobo","Íquira","Isnos","La Argentina","La Plata","Nátaga","Neiva","Oporapa","Paicol","Palermo","Palestina","Pital","Pitalito","Rivera","Saladoblanco","San Agustín","Santa María","Suaza","Tarqui","Tello","Teruel","Tesalia","Timaná","Villavieja","Yaguará"],"La Guajira":["Albania","Barrancas","Dibulla","Distracción","El Molino","Fonseca","Hatonuevo","La Jagua del Pilar","Maicao","Manaure","Riohacha","San Juan del Cesar","Uribia","Urumita","Villanueva"],"Magdalena":["Algarrobo","Aracataca","Ariguaní","Cerro de San Antonio","Chivolo","Ciénaga","Concordia","El Banco","El Piñón","El Retén","Fundación","Guamal","Nueva Granada","Pedraza","Pijiño del Carmen","Pivijay","Plato","Puebloviejo","Remolino","Sabanas de San Ángel","Salamina","San Sebastián de Buenavista","San Zenón","Santa Ana","Santa Bárbara de Pinto","Santa Marta","Sitionuevo","Tenerife","Zapayán","Zona Bananera"],"Meta":["Acacías","Barranca de Upía","Cabuyaro","Castilla La Nueva","Cubarral","Cumaral","El Calvario","El Castillo","El Dorado","Fuente de Oro","Granada","Guamal","La Macarena","Lejanías","Mapiripán","Mesetas","Puerto Concordia","Puerto Gaitán","Puerto Lleras","Puerto López","Puerto Rico","Restrepo","San Carlos de Guaroa","San Juan de Arama","San Juanito","San Martín","Uribe","Villavicencio","Vistahermosa"],"Nariño":["Albán","Aldana","Ancuya","Arboleda","Barbacoas","Belén","Buesaco","Chachagüí","Colón","Consacá","Contadero","Córdoba","Cuaspud Carlosama","Cumbal","Cumbitara","El Charco","El Peñol","El Rosario","El Tablón de Gómez","El Tambo","Francisco Pizarro","Funes","Guachucal","Guaitarilla","Gualmatán","Iles","Imués","Ipiales","La Cruz","La Florida","La Llanada","La Tola","La Unión","Leiva","Linares","Los Andes","Magüí","Mallama","Mosquera","Nariño","Olaya Herrera","Ospina","Pasto","Policarpa","Potosí","Providencia","Puerres","Pupiales","Ricaurte","Roberto Payán","Samaniego","San Andrés de Tumaco","San Bernardo","San Lorenzo","San Pablo","San Pedro de Cartago","Sandoná","Santa Bárbara","Santacruz","Sapuyes","Taminango","Tangua","Túquerres","Yacuanquer"],"Norte de Santander":["Ábrego","Arboledas","Bochalema","Bucarasica","Cáchira","Cácota","Chinácota","Chitagá","Convención","Cucutilla","Durania","El Carmen","El Tarra","El Zulia","Gramalote","Hacarí","Herrán","La Esperanza","La Playa","Labateca","Los Patios","Lourdes","Mutiscua","Ocaña","Pamplona","Pamplonita","Puerto Santander","Ragonvalia","Salazar","San Calixto","San Cayetano","San José de Cúcuta","Santiago","Sardinata","Silos","Teorama","Tibú","Toledo","Villa Caro","Villa del Rosario"],"Putumayo":["Colón","Mocoa","Orito","Puerto Asís","Puerto Caicedo","Puerto Guzmán","Puerto Leguízamo","San Francisco","San Miguel","Santiago","Sibundoy","Valle del Guamuez","Villagarzón"],"Quindío":["Armenia","Buenavista","Calarcá","Circasia","Córdoba","Filandia","Génova","La Tebaida","Montenegro","Pijao","Quimbaya","Salento"],"Risaralda":["Apía","Balboa","Belén de Umbría","Dosquebradas","Guática","La Celia","La Virginia","Marsella","Mistrató","Pereira","Pueblo Rico","Quinchía","Santa Rosa de Cabal","Santuario"],"Santander":["Aguada","Albania","Aratoca","Barbosa","Barichara","Barrancabermeja","Betulia","Bolívar","Bucaramanga","Cabrera","California","Capitanejo","Carcasí","Cepitá","Cerrito","Charalá","Charta","Chima","Chipatá","Cimitarra","Concepción","Confines","Contratación","Coromoro","Curití","El Carmen de Chucurí","El Guacamayo","El Peñón","El Playón","Encino","Enciso","Florián","Floridablanca","Galán","Gámbita","Girón","Guaca","Guadalupe","Guapotá","Guavatá","Güepsa","Hato","Jesús María","Jordán","La Belleza","La Paz","Landázuri","Lebrija","Los Santos","Macaravita","Málaga","Matanza","Mogotes","Molagavita","Ocamonte","Oiba","Onzaga","Palmar","Palmas del Socorro","Páramo","Piedecuesta","Pinchote","Puente Nacional","Puerto Parra","Puerto Wilches","Rionegro","Sabana de Torres","San Andrés","San Benito","San Gil","San Joaquín","San José de Miranda","San Miguel","San Vicente de Chucurí","Santa Bárbara","Santa Helena del Opón","Simacota","Socorro","Suaita","Sucre","Suratá","Tona","Valle de San José","Vélez","Vetas","Villanueva","Zapatoca"],"Sucre":["Buenavista","Caimito","Chalán","Colosó","Corozal","Coveñas","El Roble","Galeras","Guaranda","La Unión","Los Palmitos","Majagual","Morroa","Ovejas","Palmito","Sampués","San Benito Abad","San José de Toluviejo","San Juan de Betulia","San Luis de Sincé","San Marcos","San Onofre","San Pedro","Santiago de Tolú","Sincelejo","Sucre"],"Tolima":["Alpujarra","Alvarado","Ambalema","Anzoátegui","Armero","Ataco","Cajamarca","Carmen de Apicalá","Casabianca","Chaparral","Coello","Coyaima","Cunday","Dolores","Espinal","Falan","Flandes","Fresno","Guamo","Herveo","Honda","Ibagué","Icononzo","Lérida","Líbano","Melgar","Murillo","Natagaima","Ortega","Palocabildo","Piedras","Planadas","Prado","Purificación","Rioblanco","Roncesvalles","Rovira","Saldaña","San Antonio","San Luis","San Sebastián de Mariquita","Santa Isabel","Suárez","Valle de San Juan","Venadillo","Villahermosa","Villarrica"],"Valle del Cauca":["Alcalá","Andalucía","Ansermanuevo","Argelia","Bolívar","Buenaventura","Bugalagrande","Caicedonia","Calima","Candelaria","Cartago","Dagua","El Águila","El Cairo","El Cerrito","El Dovio","Florida","Ginebra","Guacarí","Guadalajara de Buga","Jamundí","La Cumbre","La Unión","La Victoria","Obando","Palmira","Pradera","Restrepo","Riofrío","Roldanillo","San Pedro","Santiago de Cali","Sevilla","Toro","Trujillo","Tuluá","Ulloa","Versalles","Vijes","Yotoco","Yumbo","Zarzal"],"Vaupés":["Carurú","Mitú","Pacoa","Papunahua","Taraira","Yavaraté"],"Vichada":["Cumaribo","La Primavera","Puerto Carreño","Santa Rosalía"]};
+$("ciudad").innerHTML = Object.entries(CIUDADES).map(([d,ms]) => `<optgroup label="${d}">${ms.map(m => `<option value="${m}, ${d}"${m==="Barranquilla"?" selected":""}>${m}</option>`).join("")}</optgroup>`).join("");
+
+const steps = [...document.querySelectorAll(".step")];
+const marks = [...document.querySelectorAll("#stepper li")];
+let paso = 0, maxPaso = 0;
+const digits = x => x.replace(/\D/g, "");
+const REGLAS = {
+  doc: v => digits(v).length >= 5 || "El documento debe tener solo números (mínimo 5).",
+  cel: (v, cc) => cc === "+57" ? (/^3\d{9}$/.test(digits(v)) || "El celular debe tener 10 dígitos y empezar por 3.") : (/^\d{6,14}$/.test(digits(v)) || "Revisa el número de celular."),
+  tel: (v, cc) => cc === "+57" ? (/^\d{7,10}$/.test(digits(v)) || "Revisa el teléfono de emergencia.") : (/^\d{6,14}$/.test(digits(v)) || "Revisa el teléfono de emergencia."),
+  mail: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || "Revisa el correo electrónico.",
+  nac: v => { const d = new Date(v + "T12:00"); const hoy = new Date(); const edad = (hoy - d) / 31557600000; return (edad > 0 && edad < 100) || "Revisa la fecha de nacimiento."; }
+};
+function valida(i){
+  const campos = [...steps[i].querySelectorAll("[required]")];
+  for (const c of campos) c.removeAttribute("aria-invalid");
+  for (const c of campos) {
+    const v = c.type === "checkbox" ? c.checked : c.value.trim();
+    let msg = v ? true : (c.type === "checkbox" ? "Debes aceptar los términos para continuar." : "Completa este campo: " + c.closest("label").firstChild.textContent.trim() + ".");
+    if (msg === true && c.dataset.cc && !/^\+\d{1,4}$/.test($(c.dataset.cc).value)) { $(c.dataset.cc).setAttribute("aria-invalid", "true"); $("err").textContent = "Revisa el indicativo del país (por ejemplo +57)."; $(c.dataset.cc).focus(); return false; }
+    if (msg === true && c.dataset.v) msg = REGLAS[c.dataset.v](c.value.trim(), c.dataset.cc ? $(c.dataset.cc).value : "");
+    if (msg !== true) { c.setAttribute("aria-invalid", "true"); $("err").textContent = msg; c.focus(); return false; }
+  }
+  if (i === 0) { const r = document.querySelector('input[name=fecha]:checked'); if (!r || r.disabled) { $("err").textContent = "Elige una fotoaventura disponible."; return false; } }
+  $("err").textContent = ""; return true;
+}
+const esc = x => String(x).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function review(){
+  const c = calc(), v = i => $(i).value.trim() || "—";
+  const nac = $("nac").value ? new Date($("nac").value + "T12:00").toLocaleDateString("es-CO", {day:"numeric", month:"short", year:"numeric"}) : "—";
+  const bloques = [
+    [0, "Aventura", [["Fotoaventura", c.f.nombre + ", " + c.f.municipio], ["Fecha", c.f.txt], ["Lugar", c.f.lugar], ["Personas", c.n]]],
+    [1, "Tus datos", null, [[v("nombre"), "Doc. " + v("doc"), nac], [fon("tel"), v("email")], [v("ciudad"), v("equipo"), v("nivel")]]],
+    [2, "Emergencia", null, [[v("emNombre"), fon("emTel")], ["EPS: " + v("eps"), "Salud: " + ($("salud").value.trim() || "Ninguna")]]],
+    [3, "Pago", [["Modalidad", c.tot ? "Pago total" : "Reserva 50 %"], ["Total actividad", cop(c.total)], ["A pagar hoy", cop(c.tot ? c.total : c.total/2)], ["Medio de pago", medioTxt()]]]
+  ];
+  $("review").innerHTML = '<div class="rv">' + bloques.map(([i, t, filas, lineas]) => `<section${lineas?' class="cmp"':''}><header><h4>${t}</h4><button type="button" data-ir="${i}">Editar</button></header>${lineas ? `<p>${lineas.map(l => l.map(esc).join(" · ")).join("<br>")}</p>` : `<dl>${filas.map(([k, x]) => `<dt>${k}</dt><dd>${esc(x)}</dd>`).join("")}</dl>`}</section>`).join("") + "</div>";
+}
+function ir(i){
+  paso = i; maxPaso = Math.max(maxPaso, i);
+  steps.forEach((st, k) => st.classList.toggle("on", k === i));
+  marks.forEach((m, k) => { m.classList.toggle("cur", k === i); m.classList.toggle("done", k < maxPaso && k !== i); m.classList.toggle("lock", k > maxPaso); m.querySelector("button").setAttribute("aria-current", k === i ? "step" : "false"); });
+  $("atras").style.visibility = i === 0 ? "hidden" : "visible";
+  $("sig").style.display = i === steps.length - 1 ? "none" : "";
+  $("confirmar").style.display = i === steps.length - 1 ? "" : "none";
+  if (i === steps.length - 1) review();
+  $("err").textContent = "";
+}
+$("sig").addEventListener("click", () => { if (valida(paso)) { ir(paso + 1); $("form").scrollIntoView({block: "start"}); } });
+$("atras").addEventListener("click", () => ir(Math.max(0, paso - 1)));
+$("stepper").addEventListener("click", e => {
+  const li = e.target.closest("li"); if (!li || $("form").classList.contains("fin")) return;
+  const k = +li.dataset.s;
+  if (k <= paso) return ir(k);
+  for (let j = paso; j < k; j++) if (!valida(j)) return ir(j);
+  ir(k);
+});
+$("review").addEventListener("click", e => { const b = e.target.closest("[data-ir]"); if (b) ir(+b.dataset.ir); });
+$("form").addEventListener("input", e => e.target.removeAttribute("aria-invalid"));
+ir(0);
+
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  if (paso !== steps.length - 1) { $("sig").click(); return; }
+  for (let j = 0; j < steps.length; j++) if (!valida(j)) { ir(j); valida(j); return; }
+  const txt = resumen();
+  $("resumen").textContent = txt.replace(/\*/g, "");
+  $("wa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(txt + (efectivo() ? "\n\nPagaré en efectivo. ¿Cómo coordinamos la entrega?" : "\n\n✅ Adjunto el comprobante de pago."));
+  const ef = efectivo();
+  $("paybox").style.display = ef ? "none" : "";
+  $("efec").style.display = ef ? "block" : "none";
+  $("ok-tit").textContent = ef ? "¡Listo! Ahora coordina tu pago en efectivo" : "¡Listo! Ahora paga para asegurar tu cupo";
+  $("paso").innerHTML = ef ? "Para coordinar tu pago en efectivo, da clic en <b>Siguiente</b>." : "Después de realizar el pago, da clic en <b>Siguiente</b>.";
+  $("f6-tit").textContent = ef ? "Coordina tu pago en efectivo por WhatsApp" : "Adjunta el comprobante de pago por WhatsApp";
+  $("f6-txt").textContent = ef ? "Este es el resumen de tu inscripción. Envíalo por WhatsApp y te diremos cómo y dónde entregar el pago." : "Este es el resumen de tu inscripción. Envíalo junto con la foto o captura de tu comprobante de pago para confirmar tu cupo.";
+  $("f6-aviso").style.display = ef ? "none" : "";
+  $("wa-txt").textContent = ef ? "Enviar resumen por WhatsApp" : "Enviar comprobante de pago";
+  $("wa-nota").innerHTML = "Al dar clic en <b>" + $("wa-txt").textContent + "</b> se te redirigirá al WhatsApp de FotoAventura Caribe. Si el botón no funciona, copia el resumen y envíalo" + (ef ? "" : ", junto con tu comprobante,") + " a la línea de WhatsApp <b>+57 316 335 5997</b>.";
+  const c = calc();
+  $("pay-lbl").textContent = c.tot ? "Valor a pagar (total)" : "Valor a pagar (reserva 50 %)";
+  $("pay-val").textContent = cop(c.tot ? c.total : c.total/2);
+  $("ef-lbl").textContent = c.tot ? "Valor a pagar en efectivo (total)" : "Valor a pagar en efectivo (reserva 50 %)";
+  $("ef-val").textContent = $("pay-val").textContent;
+  $("form").classList.add("fin");
+  marks.forEach(m => { m.classList.remove("cur", "lock"); m.classList.add("done"); });
+  $("ok").classList.add("show");
+  $("ok").focus();
+});
+
+$("copiar").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(resumen() + (efectivo() ? "\n\nPagaré en efectivo." : "\n\nAdjunto el comprobante de pago.")); $("copiar").textContent = "¡Copiado!"; }
+  catch { $("copiar").textContent = "Selecciona y copia el texto"; }
+});
+$("copllave").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText("@edgarm277"); $("copllave").textContent = "¡Copiada!"; }
+  catch { $("copllave").textContent = "Copia: @edgarm277"; }
+});
+(async () => {
+  const dl = await Promise.resolve(window.claude?.use?.("downloads")).catch(() => null);
+  if (!dl) return;
+  $("bajarqr").addEventListener("click", async e => {
+    e.preventDefault();
+    try {
+      const blob = await (await fetch("qr.png")).blob();
+      await dl.save({filename: "QR-pago-FotoAventura.png", data: blob});
+      $("bajarqr").textContent = "QR descargado";
+    } catch { window.open("qr.png", "_blank"); }
+  });
+})();
+$("sig6").addEventListener("click", () => {
+  $("ok").classList.remove("show");
+  $("fin6").classList.add("show");
+  marks[5].classList.remove("lock"); marks[5].classList.add("cur");
+  $("fin6").focus(); $("form").scrollIntoView({block: "start"});
+});
+$("otra").addEventListener("click", () => {
+  $("fin6").classList.remove("show");
+  $("form").reset(); calc(); maxPaso = 0; ir(0);
+  $("ok").classList.remove("show");
+  $("form").classList.remove("fin");
+  $("copiar").textContent = "Copiar resumen";
+  $("nombre").focus();
+});
+}
+</script>
+<script>
+(()=>{const img=document.getElementById('portadaImg');if(!img||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let t=0;
+const f=()=>{t=0;const y=Math.min(scrollY,900);img.style.transform='translate3d(0,'+(y*0.35)+'px,0)';};
+addEventListener('scroll',()=>{if(!t){t=requestAnimationFrame(f)}},{passive:true});f();})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
